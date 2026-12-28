@@ -713,7 +713,7 @@ fn hide_mac_settings(settings: &mut Map<String, Value>) {
         "workbench.fontAliasing",
     ];
     if cfg!(windows) {
-        keys.extend(["application.shellEnvironmentResolutionTimeout", "keyboard.dispatch"]);
+        keys.push("keyboard.dispatch");
     } else {
         keys.push("window.systemColorTheme");
     }
