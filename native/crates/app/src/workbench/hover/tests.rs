@@ -310,8 +310,9 @@ fn a_hover_shows_after_the_delay_and_hides_when_the_pointer_leaves(cx: &mut Test
     let outside = point(width / 2., px(300.));
     let shown = |cx: &mut gpui::VisualTestContext| shown(&workbench, cx);
 
+    let delay = if cfg!(target_os = "macos") { 1500 } else { 500 };
     cx.simulate_mouse_move(secondary, None, Modifiers::none());
-    wait(cx, 1499);
+    wait(cx, delay - 1);
     assert_eq!(shown(cx), None);
     wait(cx, 1);
     assert_eq!(shown(cx).as_deref(), Some(TOGGLE_SECONDARY_SIDE_BAR));
