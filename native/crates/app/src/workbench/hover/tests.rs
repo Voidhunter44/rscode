@@ -178,17 +178,18 @@ fn clicks_cancel_pending_hovers_and_alt_locks_a_shown_one(cx: &mut TestAppContex
     let panel = point(title_bar_end(width) - px(49.), px(18.5));
     let outside = point(width / 2., px(300.));
 
+    let delay = if cfg!(target_os = "macos") { 1500 } else { 500 };
     cx.simulate_mouse_move(panel, None, Modifiers::none());
-    wait(cx, 1000);
+    wait(cx, delay - 100);
     cx.simulate_mouse_down(panel, MouseButton::Left, Modifiers::none());
     cx.simulate_mouse_up(panel, MouseButton::Left, Modifiers::none());
-    wait(cx, 1000);
+    wait(cx, delay);
     assert_eq!(shown(&workbench, cx), None, "the click cancelled the pending hover");
 
     cx.simulate_mouse_move(outside, None, Modifiers::none());
     wait(cx, 1000);
     cx.simulate_mouse_move(panel, None, Modifiers::none());
-    wait(cx, 1400);
+    wait(cx, delay - 100);
     cx.simulate_mouse_move(outside, None, Modifiers::none());
     wait(cx, 300);
     assert_eq!(shown(&workbench, cx), None, "leaving before the delay ended");
